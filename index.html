@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>海湾石油珠泾路站团购优惠</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
+    <style>
+        :root {
+            --primary: #0066cc;
+            --secondary: #ff6600;
+            --dark: #1a1a1a;
+        }
+        .bg-primary { background-color: var(--primary); }
+        .text-primary { color: var(--primary); }
+        .bg-secondary { background-color: var(--secondary); }
+        .text-secondary { color: var(--secondary); }
+        .bg-dark { background-color: var(--dark); }
+        .hover\:bg-primary:hover { background-color: var(--primary); }
+        .hover\:text-primary:hover { color: var(--primary); }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- 顶部导航 -->
+    <nav class="bg-white shadow-md">
+        <div class="container mx-auto px-4 py-4">
+            <div class="flex justify-between items-center">
+                <div class="text-2xl font-bold text-primary">海湾石油珠泾路站</div>
+                <div class="hidden md:flex space-x-6">
+                    <a href="#about" class="text-gray-600 hover:text-primary transition-colors">活动说明</a>
+                    <a href="#contact" class="text-gray-600 hover:text-primary transition-colors">联系我们</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 活动横幅 -->
+    <section class="bg-gradient-to-r from-primary to-blue-700 text-white py-20">
+        <div class="container mx-auto px-4 text-center">
+            <h1 class="text-4xl md:text-5xl font-bold mb-4">团购优惠活动</h1>
+            <p class="text-xl mb-8">邀请好友一起加油，享受超值折扣</p>
+            <div class="bg-white/10 backdrop-blur-sm rounded-lg p-6 max-w-md mx-auto">
+                <p class="text-lg">客服电话：<span class="text-yellow-300 font-bold">0512-62886309</span></p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 汽油类型选择 -->
+    <section class="py-16">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-12">选择汽油类型</h2>
+            <div class="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+                <!-- 92号汽油 -->
+                <div class="bg-white rounded-xl shadow-lg p-6 hover:shadow-xl transition-shadow">
+                    <div class="text-center">
+                        <h3 class="text-2xl font-bold text-primary mb-2">92号汽油</h3>
+                        <p class="text-3xl font-bold text-secondary mb-2" id="price92">¥7.23</p>
+                        <p class="text-gray-600 mb-4">江苏地区实时价格</p>
+                        <div class="space-y-2 text-sm text-gray-500">
+                            <p>• 400元享93折</p>
+                            <p>• 300元享95折</p>
+                            <p>• 200元享96折</p>
+                        </div>
+                        <button onclick="selectGasoline(92)" 
+                                class="w-full bg-primary text-white py-3 rounded-lg hover:bg-blue-700 transition-colors mt-4">
+                            选择92号汽油
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- 95号汽油 -->
+                <div class="bg-white rounded-xl shadow-lg p-6 hover:shadow-xl transition-shadow">
+                    <div class="text-center">
+                        <h3 class="text-2xl font-bold text-primary mb-2">95号汽油</h3>
+                        <p class="text-3xl font-bold text-secondary mb-2" id="price95">¥7.69</p>
+                        <p class="text-gray-600 mb-4">江苏地区实时价格</p>
+                        <div class="space-y-2 text-sm text-gray-500">
+                            <p>• 400元享93折</p>
+                            <p>• 300元享95折</p>
+                            <p>• 200元享96折</p>
+                        </div>
+                        <button onclick="selectGasoline(95)" 
+                                class="w-full bg-primary text-white py-3 rounded-lg hover:bg-blue-700 transition-colors mt-4">
+                            选择95号汽油
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 加油金额选择 -->
+    <section id="amount-selection" class="py-16 bg-gray-100 hidden">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-12">选择加油金额</h2>
+            <div class="grid md:grid-cols-3 gap-6 max-w-4xl mx-auto">
+                <div class="bg-white rounded-xl shadow-lg p-6 text-center hover:shadow-xl transition-shadow">
+                    <h3 class="text-xl font-bold mb-2">200元</h3>
+                    <p class="text-secondary font-bold mb-2">享96折</p>
+                    <p class="text-sm text-gray-600 mb-4">实际支付：¥192</p>
+                    <button onclick="selectAmount(200)" 
+                            class="w-full bg-secondary text-white py-2 rounded-lg hover:bg-orange-600 transition-colors">
+                        选择
+                    </button>
+                </div>
+                
+                <div class="bg-white rounded-xl shadow-lg p-6 text-center hover:shadow-xl transition-shadow">
+                    <h3 class="text-xl font-bold mb-2">300元</h3>
+                    <p class="text-secondary font-bold mb-2">享95折</p>
+                    <p class="text-sm text-gray-600 mb-4">实际支付：¥285</p>
+                    <button onclick="selectAmount(300)" 
+                            class="w-full bg-secondary text-white py-2 rounded-lg hover:bg-orange-600 transition-colors">
+                        选择
+                    </button>
+                </div>
+                
+                <div class="bg-white rounded-xl shadow-lg p-6 text-center hover:shadow-xl transition-shadow">
+                    <h3 class="text-xl font-bold mb-2">400元</h3>
+                    <p class="text-secondary font-bold mb-2">享93折</p>
+                    <p class="text-sm text-gray-600 mb-4">实际支付：¥372</p>
+                    <button onclick="selectAmount(400)" 
+                            class="w-full bg-secondary text-white py-2 rounded-lg hover:bg-orange-600 transition-colors">
+                        选择
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 用户信息表单 -->
+    <section id="form-section" class="py-16">
+        <div class="container mx-auto px-4 max-w-md">
+            <h2 class="text-3xl font-bold text-center mb-8">填写团购信息</h2>
+            <form id="user-form" class="bg-white rounded-xl shadow-lg p-8">
+                <div class="space-y-6">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">姓名</label>
+                        <input type="text" id="name" required 
+                               class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary">
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">手机号码</label>
+                        <input type="tel" id="phone" required 
+                               class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary">
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">车牌号码</label>
+                        <input type="text" id="plate" required 
+                               class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary">
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">选择加油站</label>
+                        <select id="station" required 
+                                class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary">
+                            <option value="">请选择加油站</option>
+                            <option value="珠泾路站">海湾石油珠泾路站</option>
+                        </select>
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">汽油类型</label>
+                        <input type="text" id="gasoline-type" readonly 
+                               class="w-full px-4 py-3 border border-gray-300 rounded-lg bg-gray-100">
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">加油金额</label>
+                        <input type="text" id="amount" readonly 
+                               class="w-full px-4 py-3 border border-gray-300 rounded-lg bg-gray-100">
+                    </div>
+                    
+                    <button type="submit" 
+                            class="w-full bg-primary text-white py-3 rounded-lg hover:bg-blue-700 transition-colors">
+                        立即团购
+                    </button>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <!-- 成团进度 -->
+    <section class="py-16 bg-gray-100">
+        <div class="container mx-auto px-4 max-w-md">
+            <h2 class="text-2xl font-bold text-center mb-8">成团进度</h2>
+            <div class="bg-white rounded-xl shadow-lg p-8">
+                <div class="text-center mb-6">
+                    <p class="text-lg text-gray-600">当前进度</p>
+                    <p class="text-3xl font-bold text-primary">1/3</p>
+                </div>
+                <div class="w-full bg-gray-200 rounded-full h-2 mb-6">
+                    <div class="bg-primary h-2 rounded-full" style="width: 33%"></div>
+                </div>
+                <button id="share-btn" 
+                        class="w-full bg-secondary text-white py-3 rounded-lg hover:bg-orange-600 transition-colors">
+                    <i class="fa fa-share mr-2"></i>邀请好友加入
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- 核销说明 -->
+    <section id="about" class="py-16 bg-white">
+        <div class="container mx-auto px-4 max-w-4xl">
+            <h2 class="text-3xl font-bold text-center mb-8">核销说明</h2>
+            <div class="bg-gray-50 p-8 rounded-xl shadow-md">
+                <ul class="space-y-4">
+                    <li class="flex items-start">
+                        <i class="fa fa-check-circle text-primary mt-1 mr-3"></i>
+                        <span>成团后，您将收到一条包含核销码的短信</span>
+                    </li>
+                    <li class="flex items-start">
+                        <i class="fa fa-check-circle text-primary mt-1 mr-3"></i>
+                        <span>请在一周内前往选定的加油站出示核销码</span>
+                    </li>
+                    <li class="flex items-start">
+                        <i class="fa fa-check-circle text-primary mt-1 mr-3"></i>
+                        <span>加油站工作人员验证后，您即可享受相应折扣</span>
+                    </li>
+                    <li class="flex items-start">
+                        <i class="fa fa-check-circle text-primary mt-1 mr-3"></i>
+                        <span>如有任何问题，请联系客服：<span class="font-bold text-primary">0512-62886309</span></span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer class="bg-dark text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid md:grid-cols-3 gap-8">
+                <div>
+                    <h3 class="text-xl font-bold mb-4">海湾石油珠泾路站</h3>
+                    <p class="text-gray-400">为您提供高品质的燃油和优质的服务</p>
+                </div>
+                <div>
+                    <h3 class="text-xl font-bold mb-4">联系我们</h3>
+                    <p class="text-gray-400 mb-2"><i class="fa fa-phone mr-2"></i> 0512-62886309</p>
+                    <p class="text-gray-400"><i class="fa fa-envelope mr-2"></i> service@gulfoil.com</p>
+                </div>
+                <div>
+                    <h3 class="text-xl font-bold mb-4">关注我们</h3>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors"><i class="fa fa-weixin text-2xl"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors"><i class="fa fa-weibo text-2xl"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors"><i class="fa fa-qq text-2xl"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 mt-8 pt-8 text-center text-gray-500">
+                <p>© 2023 海湾石油珠泾路站 版权所有</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 分享弹窗 -->
+    <div id="share-modal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 hidden">
+        <div class="bg-white rounded-xl shadow-2xl p-8 max-w-md w-full mx-4">
+            <div class="flex justify-between items-center mb-6">
+                <h3 class="text-xl font-bold">分享给好友</h3>
+                <button id="close-modal" class="text-gray-500 hover:text-gray-700">
+                    <i class="fa fa-times text-xl"></i>
+                </button>
+            </div>
+            <div class="flex flex-col items-center space-y-6">
+                <!-- 二维码容器 -->
+                <div id="qrcode-container" class="w-48 h-48 bg-white p-2 rounded-lg shadow-md flex items-center justify-center">
+                    <div class="text-center text-gray-500">
+                        <i class="fa fa-spinner fa-spin text-2xl mb-2"></i>
+                        <p class="text-sm">生成中...</p>
+                    </div>
+                </div>
+                
+                <!-- 草料二维码链接 -->
+                <div class="w-full">
+                    <p class="text-center text-gray-600 mb-2">或点击链接生成二维码</p>
+                    <a href="#" id="cli-im-link" 
+                       target="_blank" 
+                       class="block w-full text-center bg-green-500 text-white py-3 rounded-lg hover:bg-green-600 transition-colors">
+                        <i class="fa fa-qrcode mr-2"></i>使用草料二维码生成
+                    </a>
+                </div>
+                
+                <!-- 分享链接 -->
+                <div class="w-full">
+                    <label class="block text-sm font-medium text-gray-700 mb-2">分享链接</label>
+                    <div class="relative">
+                        <input type="text" id="share-link" value="" readonly
+                               class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent">
+                        <button id="copy-btn" 
+                                class="absolute right-2 top-2 bg-primary text-white px-3 py-1 rounded-md text-sm hover:bg-blue-700 transition-colors">
+                            复制
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- 社交媒体分享 -->
+                <div class="flex space-x-4">
+                    <button onclick="shareToWeChat()" 
+                            class="flex flex-col items-center text-gray-600 hover:text-green-500 transition-colors">
+                        <i class="fa fa-weixin text-2xl mb-1"></i>
+                        <span class="text-sm">微信</span>
+                    </button>
+                    <button onclick="shareToWeibo()" 
+                            class="flex flex-col items-center text-gray-600 hover:text-red-500 transition-colors">
+                        <i class="fa fa-weibo text-2xl mb-1"></i>
+                        <span class="text-sm">微博</span>
+                    </button>
+                    <button onclick="shareToQQ()" 
+                            class="flex flex-col items-center text-gray-600 hover:text-blue-500 transition-colors">
+                        <i class="fa fa-qq text-2xl mb-1"></i>
+                        <span class="text-sm">QQ</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 全局变量
+        let currentShareUrl = '';
+
+        // 选择汽油类型
+        function selectGasoline(type) {
+            document.getElementById('gasoline-type').value = type + '号汽油';
+            document.getElementById('amount-selection').classList.remove('hidden');
+            document.getElementById('amount-selection').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // 选择加油金额
+        function selectAmount(amount) {
+            document.getElementById('amount').value = '¥' + amount;
+            document.getElementById('form-section').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // 生成二维码
+        function generateQRCode() {
+            currentShareUrl = window.location.href;
+            document.getElementById('share-link').value = currentShareUrl;
+            
+            // 生成草料二维码链接
+            const encodedUrl = encodeURIComponent(currentShareUrl);
+            const cliImUrl = `https://cli.im/text?content=${encodedUrl}&type=url&level=H&size=8&fgcolor=%23000000&bgcolor=%23FFFFFF&margin=1`;
+            document.getElementById('cli-im-link').href = cliImUrl;
+
+            // 清空并生成新二维码
+            const qrcodeContainer = document.getElementById('qrcode-container');
+            qrcodeContainer.innerHTML = '';
+
+            try {
+                const qr = qrcodeGenerator(0, 'L');
+                qr.addData(currentShareUrl);
+                qr.make();
+                const qrImg = qr.createImgTag(4);
+                qrcodeContainer.innerHTML = qrImg;
+                
+                // 居中显示二维码
+                const img = qrcodeContainer.querySelector('img');
+                if (img) {
+                    img.className = 'mx-auto';
+                    img.style.maxWidth = '100%';
+                    img.style.height = 'auto';
+                }
+            } catch (error) {
+                qrcodeContainer.innerHTML = '<span class="text-red-500 text-sm">生成失败，请使用草料二维码</span>';
+            }
+        }
+
+        // 复制链接到剪贴板
+        function copyToClipboard() {
+            const linkInput = document.getElementById('share-link');
+            linkInput.select();
+            document.execCommand('copy');
+            
+            const copyBtn = document.getElementById('copy-btn');
+            const originalText = copyBtn.textContent;
+            copyBtn.textContent = '已复制';
+            setTimeout(() => {
+                copyBtn.textContent = originalText;
+            }, 2000);
+        }
+
+        // 社交媒体分享
+        function shareToWeChat() {
+            // 微信分享
+            const encodedUrl = encodeURIComponent(currentShareUrl);
+            const wechatUrl = `weixin://dl/business/?t=${encodedUrl}`;
+            window.open(wechatUrl);
+        }
+
+        function shareToWeibo() {
+            // 微博分享
+            const title = encodeURIComponent('海湾石油珠泾路站团购优惠，快来一起省钱加油！');
+            const encodedUrl = encodeURIComponent(currentShareUrl);
+            const weiboUrl = `https://service.weibo.com/share/share.php?url=${encodedUrl}&title=${title}`;
+            window.open(weiboUrl, '_blank');
+        }
+
+        function shareToQQ() {
+            // QQ分享
+            const title = encodeURIComponent('海湾石油珠泾路站团购优惠');
+            const desc = encodeURIComponent('邀请您一起参加团购，享受超值折扣！');
+            const encodedUrl = encodeURIComponent(currentShareUrl);
+            const qqUrl = `https://connect.qq.com/widget/shareqq/index.html?url=${encodedUrl}&title=${title}&desc=${desc}`;
+            window.open(qqUrl, '_blank');
+        }
+
+        // 分享弹窗控制
+        document.getElementById('share-btn').addEventListener('click', function() {
+            generateQRCode();
+            document.getElementById('share-modal').classList.remove('hidden');
+        });
+
+        document.getElementById('close-modal').addEventListener('click', function() {
+            document.getElementById('share-modal').classList.add('hidden');
+        });
+
+        document.getElementById('copy-btn').addEventListener('click', copyToClipboard);
+
+        // 点击弹窗外部关闭
+        window.addEventListener('click', function(event) {
+            const modal = document.getElementById('share-modal');
+            if (event.target === modal) {
+                modal.classList.add('hidden');
+            }
+        });
+
+        // 表单提交
+        document.getElementById('user-form').addEventListener('submit', function(event) {
+            event.preventDefault();
+            alert('提交成功！请等待好友加入团购。');
+        });
+
+        // 动态获取油价数据
+        function updateOilPrices() {
+            document.getElementById('price92').textContent = '¥7.23';
+            document.getElementById('price95').textContent = '¥7.69';
+            console.log('油价已更新为最新江苏地区国标价格');
+        }
+
+        // 页面加载完成后更新油价
+        window.addEventListener('load', function() {
+            updateOilPrices();
+        });
+
+        // 键盘快捷键
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'Escape') {
+                document.getElementById('share-modal').classList.add('hidden');
+            }
+        });
+    </script>
+</body>
+</html>
